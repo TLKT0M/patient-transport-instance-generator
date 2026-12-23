@@ -1,0 +1,199 @@
+{
+    "layout": {
+        "dimensions": {
+            "x": {
+                "min": 0,
+                "max": 50
+            },
+            "y": {
+                "min": 0,
+                "max": 50
+            },
+            "z": {
+                "min": 0,
+                "max": 10
+            }
+        },
+        "location_distribution": {
+            "ward": 6,
+            "ot": 2,
+            "dia": 1,
+            "hub": 2
+        }
+    },
+    "fleet": {
+        "vehicletypes": {
+            "0": {
+                "count": 2,
+                "speed": 4,
+                "cost": 1.0,
+                "capacity": 1
+            },
+            "1": {
+                "count": 4,
+                "speed": 4,
+                "cost": 0.717948717948718,
+                "capacity": 3
+            }
+        },
+        "constraints": {
+            "equipment": {
+                "equipments": [
+                    "oxygen",
+                    "perfusors",
+                    "luggage"
+                ],
+                "0": [
+                    "oxygen",
+                    "perfusors",
+                    "luggage"
+                ],
+                "1": [
+                    "oxygen",
+                    "perfusors",
+                    "luggage"
+                ]
+            },
+            "isolation": {
+                "0": true,
+                "1": true
+            },
+            "skill": {
+                "skills": {
+                    "transporter": 1,
+                    "nurse": 2
+                },
+                "0": "nurse",
+                "1": "transporter"
+            },
+            "staff": {
+                "0": {
+                    "s_start": 0,
+                    "b_start": 600,
+                    "b_end": 660,
+                    "s_end": 1440
+                },
+                "1": {
+                    "s_start": 0,
+                    "b_start": 600,
+                    "b_end": 660,
+                    "s_end": 1440
+                }
+            }
+        }
+    },
+    "requests": {
+        "release_time_distribution": "poission",
+        "time_horizon": {
+            "period": {
+                "count": 1,
+                "length": 60
+            }
+        },
+        "ergonomic_burden": {
+            "gender_weights": {
+                "male": {
+                    "weight": 90,
+                    "std_dev": 34.641
+                },
+                "female": {
+                    "weight": 90,
+                    "std_dev": 34.641
+                }
+            },
+            "transport_weights": {
+                "bed": 120,
+                "wheelchair": 20.0,
+                "walk": 0
+            },
+            "turn_factors": {
+                "factor": 150.0,
+                "std_dev": 28.86
+            }
+        },
+        "ergonomic_burden_distribution": {
+            "gender_distribution": {
+                "male": 0.5,
+                "female": 0.5
+            },
+            "transport_weights_distribution": {
+                "bed": 0.6,
+                "wheelchair": 0.3,
+                "walk": 0.1
+            },
+            "equipment_distribution": {
+                "oxygen": 0.1,
+                "perfusors": 0.1,
+                "luggage": 0.5
+            }
+        },
+        "release_time": {
+            "adhoc": {
+                "min": 8,
+                "max": 15
+            },
+            "perspective": {
+                "min": 20,
+                "max": 45
+            },
+            "release_time_distribution": {
+                "adhoc": 0.2,
+                "perspective": 0.8
+            }
+        },
+        "timewindow": {
+            "wide": {
+                "min": 15,
+                "max": 45
+            },
+            "short": {
+                "min": 5,
+                "max": 15
+            },
+            "time_window_ratio": {
+                "wide": 0.8,
+                "short": 0.2
+            }
+        },
+        "skill_distribution": {
+            "transporter": 0.8,
+            "nurse": 0.2
+        },
+        "isolation_distribution": {
+            "0": 0.8,
+            "1": 0.2
+        },
+        "priority_distribution": {
+            "0": 0.5,
+            "1": 0.3,
+            "2": 0.2
+        },
+        "frequency": {
+            "summary": {
+                "ward": {
+                    "ward": 0,
+                    "ot": 0.5,
+                    "dia": 0.5
+                },
+                "ot": {
+                    "ward": 0.8,
+                    "ot": 0,
+                    "dia": 0.2
+                },
+                "dia": {
+                    "ward": 0.3,
+                    "ot": 0.7,
+                    "dia": 0
+                }
+            }
+        },
+        "requests_per_staff": 3
+    },
+    "experiment_settings": {
+        "requests_per_staff": 3,
+        "transporter_distribution": "short",
+        "adhoc_time_name": "perspective",
+        "with_cost_factor": false,
+        "with_fairness": true
+    }
+}

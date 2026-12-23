@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+venv/
+# instances written by generator/build_v4.py and generator/build_v4_variants.py
+# (the published instances are in the instances repository)
+data_v4/**/instances/
+.DS_Store
